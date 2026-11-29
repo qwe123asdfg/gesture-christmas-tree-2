@@ -1,25 +1,26 @@
-# 🎄 手势控制 3D 粒子圣诞树
+# Gesture Christmas Tree
 
-`index.html` 是可直接部署的单文件页面，基于 [fuguther/gesture-christmas-tree-2](https://github.com/fuguther/gesture-christmas-tree-2)（MIT License）构建：Three.js + MediaPipe Hands + GSAP。
+手势控制的 3D 粒子圣诞树（Three.js + MediaPipe Hands）。
 
-## 在线访问
+## 在线地址
 
-https://qwe123asdfg.github.io/gesture-christmas-tree-2/
+- 基础版（无照片）：https://qwe123asdfg.github.io/gesture-christmas-tree-2/
+- 照片版（捏合手势把照片从树里拉出来）：https://qwe123asdfg.github.io/gesture-christmas-tree-2/photo/
 
-## 手势
+> 摄像头只在 https 或 localhost 下可用，GitHub Pages 是 https，直接用即可。
 
-- ✊ 握拳：粒子聚成圣诞树，移动手部可旋转
-- 🖐 张开：粒子散开成星尘
-- ☝️ 1 根手指：切换配色主题
-- ✌️ 2 根手指：开关飘雪
-- 🤟 3 根手指：放烟花
+## 照片版怎么用
 
-## 注意
+1. 打开照片版链接，点 `ENABLE GESTURE` 允许摄像头。
+2. 张开手掌：树散开成星云；握拳：重新聚成树；拇指+食指捏合：随机把一张照片放大到眼前。
+3. 右下角按钮：📷 开关摄像头 / 🎄 树形 / ✨ 星云 / 🔍 随机照片 / 🙈 隐藏界面（方便录屏）；键盘 `H` 也能隐藏界面。
 
-摄像头只在 HTTPS 或 localhost 下可用，本地直接双击 html 会被浏览器拒绝摄像头权限，只能看到动画。
+## 换成自己的照片
 
-## 构建改动
+- 临时预览：页面上的 `ADD LOCAL FILES` / `SELECT LOCAL FOLDER` 直接选本地图片（不落盘，刷新就没了）。
+- 长期替换：把 `photo/photos/p1.jpg` ~ `p6.jpg` 换成自己的图片（同名即可），提交推送到 main 分支，Pages 会自动重建。
 
-- `vite.config.ts` 的 `base` 改为 `'./'`
-- `new THREE.Float32Array(...)` 修正为 `new Float32Array(...)`
-- 单文件版去掉了重复的 three.min.js CDN 引用
+## 目录
+
+- `index.html` —— 基础版（单文件）
+- `photo/index.html` —— 照片版；`photo/photos/` 示例照片；`photo/vendor/` Three.js / MediaPipe 本地依赖
