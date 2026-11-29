@@ -928,6 +928,30 @@
     <style>
     </style>
 
+    <script>
+    // 国内网络下 github.io 对大文件下载不稳定，模型与 WASM 走国内 CDN，失败自动回退本地
+    window.__ASSET_CDN = {
+        model: "https://aka.doubaocdn.com/s/sOZPnUclVO",
+        wasm: {
+            "vision_wasm_internal.js": "https://aka.doubaocdn.com/s/oooCpmpGhN",
+            "vision_wasm_internal.wasm": "https://aka.doubaocdn.com/s/d5vqe1wffZ",
+            "vision_wasm_nosimd_internal.js": "https://aka.doubaocdn.com/s/RxyolZVmUe",
+            "vision_wasm_nosimd_internal.wasm": "https://aka.doubaocdn.com/s/3twUQn7JjN"
+        }
+    };
+    (function () {
+        var orig = window.fetch.bind(window);
+        window.fetch = function (input, init) {
+            var url = typeof input === 'string' ? input : (input && input.url) || '';
+            for (var k in window.__ASSET_CDN.wasm) {
+                if (url.indexOf(k) !== -1) {
+                    return orig(window.__ASSET_CDN.wasm[k], init).catch(function () { return orig(input, init); });
+                }
+            }
+            return orig(input, init);
+        };
+    })();
+    </script>
     <script type="importmap">
         {
             "imports": {
@@ -1770,10 +1794,22 @@
                 // 更新提示
                 showLoadingToast('Loading Hand Model...');
 
-                handLandmarker = await HandLandmarker.createFromOptions(vision, {
-                    baseOptions: { modelAssetPath: `./models/hand_landmarker.task`, delegate: "GPU" },
-                    runningMode: "VIDEO", numHands: 1
-                });
+                const modelSources = [window.__ASSET_CDN.model, './models/hand_landmarker.task'];
+                let modelReady = false, lastErr = null;
+                for (const src of modelSources) {
+                    try {
+                        handLandmarker = await HandLandmarker.createFromOptions(vision, {
+                            baseOptions: { modelAssetPath: src, delegate: "GPU" },
+                            runningMode: "VIDEO", numHands: 1
+                        });
+                        modelReady = true;
+                        break;
+                    } catch (err) {
+                        lastErr = err;
+                        console.warn("model source failed:", src, err);
+                    }
+                }
+                if (!modelReady) throw (lastErr || new Error("model load failed"));
 
                 // 更新提示
                 showLoadingToast('Initializing Camera...');
