@@ -926,15 +926,14 @@
     </style>
     
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap');
     </style>
 
     <script type="importmap">
         {
             "imports": {
-                "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
-                "@mediapipe/tasks-vision": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.3/+esm"
+                "three": "./vendor/three.module.js",
+                "three/addons/": "./vendor/jsm/",
+                "@mediapipe/tasks-vision": "./vendor/tasks-vision/vision_bundle.js"
             }
         }
     </script>
@@ -1766,7 +1765,7 @@
             video = document.getElementById('webcam');
             try {
                 // 加载 Vision 任务
-                const vision = await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.3/wasm");
+                const vision = await FilesetResolver.forVisionTasks("./vendor/tasks-vision/wasm");
 
                 // 更新提示
                 showLoadingToast('Loading Hand Model...');
